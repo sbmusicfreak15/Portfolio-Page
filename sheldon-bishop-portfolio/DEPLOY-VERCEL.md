@@ -1,13 +1,13 @@
-# Deploying this portfolio to Vercel
+# Deploying to Vercel
 
-1. Push this folder to a GitHub repository (or use Lovable's Git sync: Project settings -> Git -> connect GitHub).
-2. On vercel.com, choose "Add New... -> Project" and import that repository.
-3. Build settings:
-   - Build command: `npm run build`
-   - Output directory: leave unset
-   - Node.js version: 22
-4. No environment variables are needed - this site has no backend or login.
-5. Deploy. Every future push to the deployment branch creates a new deployment.
+1. Push this folder to a GitHub repository (zip it, upload, or `git init && git push`).
+2. On vercel.com: **Add New → Project → Import** that repository.
+3. Framework preset: **Vite**. Build command: `npm run build`. Output directory: leave unset.
+4. Node.js version: **22**.
+5. No environment variables are needed — the site has no login or database.
+6. Click **Deploy**.
 
-The resume file is served from `public/downloads/sheldon-bishop-resume.pdf`, so the
-"Download resume" button works without any extra configuration.
+Your resume is served from `public/downloads/sheldon-bishop-resume.pdf` and the UniVerse
+pitch deck from `public/downloads/universe-pitch-ruby-red.pdf`. The deck page at
+`/projects/universe-pitch` shows the same ten slides as images from
+`public/images/universe-pitch/`. Keep all three paths in place.

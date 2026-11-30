@@ -5,6 +5,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { ExternalLink, FileText } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 import type { ProjectItem } from "@/data/portfolio";
 
 interface ProjectCaseStudyDialogProps {
@@ -72,6 +75,37 @@ export function ProjectCaseStudyDialog({ project, onOpenChange }: ProjectCaseStu
                   <p className="text-sm leading-relaxed text-foreground">{project.outcome}</p>
                 </div>
               </div>
+
+              {project.links?.length ? (
+                <div className="space-y-3 border-t border-border pt-5">
+                  <h3 className="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
+                    05 / See it
+                  </h3>
+                  <div className="flex flex-wrap gap-3">
+                    {project.links.map((link) => (
+                      <Button
+                        key={link.href}
+                        variant={link.kind === "site" ? "default" : "outline"}
+                        size="sm"
+                        asChild
+                      >
+                        <a
+                          href={link.href}
+                          target={link.kind === "site" ? "_blank" : "_self"}
+                          rel="noreferrer"
+                        >
+                          {link.kind === "site" ? (
+                            <ExternalLink className="size-3.5" />
+                          ) : (
+                            <FileText className="size-3.5" />
+                          )}
+                          {link.label}
+                        </a>
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
             </div>
           </div>
         ) : null}

@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Download, ExternalLink, FileText } from "lucide-react";
 
 import heroTechImg from "@/assets/hero-tech.jpg";
 import { ProjectCaseStudyDialog } from "@/components/ProjectCaseStudyDialog";
@@ -269,6 +269,26 @@ function Index() {
                         <ArrowUpRight className="size-3.5" />
                       </Button>
                     </div>
+                    {project.links?.length ? (
+                      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-3">
+                        {project.links.map((link) => (
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            target={link.kind === "site" ? "_blank" : "_self"}
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-primary transition-colors hover:text-foreground"
+                          >
+                            {link.kind === "site" ? (
+                              <ExternalLink className="size-3" />
+                            ) : (
+                              <FileText className="size-3" />
+                            )}
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
                 </article>
               ))}

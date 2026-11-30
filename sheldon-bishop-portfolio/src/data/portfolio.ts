@@ -11,6 +11,12 @@ export interface ExperienceItem {
   highlights: string[];
 }
 
+export interface ProjectLink {
+  label: string;
+  href: string;
+  kind: "site" | "deck";
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -24,6 +30,7 @@ export interface ProjectItem {
   discovery: string;
   solution: string;
   outcome: string;
+  links?: ProjectLink[];
 }
 
 export const PROFILE = {
@@ -43,6 +50,14 @@ export const PROFILE = {
     { value: "3.96 GPA", label: "Business Admin · MIS & CS track" },
   ],
 };
+
+export const UNIVERSE_PITCH_DECK = {
+  title: "UniVerse Pitch — Ruby Red",
+  pageCount: 10,
+  imageDirectory: "/images/universe-pitch",
+  pdfHref: "/downloads/universe-pitch-ruby-red.pdf",
+  pdfFileName: "UniVerse-Pitch-Ruby-Red.pdf",
+} as const;
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
@@ -102,6 +117,14 @@ export const PROJECTS: ProjectItem[] = [
       "Translated survey findings into UniVerse, a focused navigation prototype highlighting accessible routes and clear campus wayfinding.",
     outcome:
       "Earned 1st Place overall at SJSU SpartHacks 2026 for pairing grounded user research with a practical, user-centered prototype.",
+    links: [
+      { label: "Live site", href: "https://universe-vercel-delta.vercel.app/", kind: "site" },
+      {
+        label: "Pitch deck",
+        href: "/projects/universe-pitch",
+        kind: "deck",
+      },
+    ],
   },
   {
     id: "credit-card-conversion",
